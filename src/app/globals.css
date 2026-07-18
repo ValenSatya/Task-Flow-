@@ -1,26 +1,83 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink-900: var(--ink-900);
+  --color-ink-700: var(--ink-700);
+  --color-ink-500: var(--ink-500);
+  --color-ink-300: var(--ink-300);
+  --color-ink-150: var(--ink-150);
+  --color-ink-100: var(--ink-100);
+  --color-ink-0: var(--ink-0);
+
+  --color-accent-600: var(--accent-600);
+  --color-accent-500: var(--accent-500);
+  --color-accent-100: var(--accent-100);
+
+  --color-priority-low: #8A8A93;
+  --color-priority-medium: #3B82F6;
+  --color-priority-high: #D97706;
+  --color-priority-urgent: #DC2626;
+
+  --color-status-todo: #8A8A93;
+  --color-status-progress: var(--accent-500);
+  --color-status-done: #16A34A;
+
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --ink-900: #0D0D0F;
+  --ink-700: #2B2B30;
+  --ink-500: #6B6B72;
+  --ink-300: #B4B4BA;
+  --ink-150: #E4E4E7;
+  --ink-100: #F2F2F4;
+  --ink-0: #FFFFFF;
+
+  --accent-600: #4338CA;
+  --accent-500: #4F46E5;
+  --accent-100: #E5E3FB;
+
+  --background: var(--ink-0);
+  --foreground: var(--ink-900);
+}
+
+.dark {
+  --ink-900: rgba(255, 255, 255, 0.81);
+  --ink-700: rgba(255, 255, 255, 0.60);
+  --ink-500: rgba(255, 255, 255, 0.44);
+  --ink-300: #454545;
+  --ink-150: #2F2F2F;
+  --ink-100: #191919;
+  --ink-0: #202020;
+
+  --accent-600: #2383AB;
+  --accent-500: #2EAADC;
+  --accent-100: rgba(46, 170, 220, 0.15);
+
+  --background: var(--ink-100);
+  --foreground: var(--ink-900);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-ink-300) 50%, transparent);
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ink-300);
 }
